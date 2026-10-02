@@ -9,4 +9,5 @@ Curriculum implementations and daily engineering tasks completed as part of the 
 | Topic | Concepts Covered | Tasks |
 | :--- | :--- | :---: |
 | [Number Analysis & Validation](python-automation/number-analysis-and-validation/) | Min/Max/Avg, Deduplication, Record Validation, Dataset Metrics | 4 |
-| [Text Processing & Student Database](python-automation/text-processing-and-student-db/) | Word Frequency, Dict Queries, Lookup, Messy Data Cleaning | 4 |
+| [Text Processing & Student Database](python-automation/text-processing-and-student-db/) | Word Frequency, Dict Aggregations, Lookup Search, Messy Data Cleaning | 4 |
+| [Dataset Cleaning & Reporting](python-automation/dataset-cleaning-and-reporting/) | CSV Parsing, Multi-Department Metrics, Data Sanitization, Automated Report Export | 4 |
