@@ -19,3 +19,4 @@ Curriculum implementations and daily engineering tasks completed as part of the 
 | Topic | Concepts Covered | Tasks |
 | :--- | :--- | :---: |
 | [Employee Salary & Location Queries](sql-data-engineering/employee-salary-and-location-queries/) | Relational Schema, Conditional Filtering, Aggregate Grouping, Review Criteria | 4 |
+| [E-Commerce Sales Aggregations](sql-data-engineering/ecommerce-sales-aggregations/) | Aggregate Functions (`SUM`, `AVG`, `MAX`, `MIN`), `GROUP BY`, Descending Sorting, `HAVING` Filter | 4 |
