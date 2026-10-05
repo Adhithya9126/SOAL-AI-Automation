@@ -20,3 +20,4 @@ Curriculum implementations and daily engineering tasks completed as part of the 
 | :--- | :--- | :---: |
 | [Employee Salary & Location Queries](sql-data-engineering/employee-salary-and-location-queries/) | Relational Schema, Conditional Filtering, Aggregate Grouping, Review Criteria | 4 |
 | [E-Commerce Sales Aggregations](sql-data-engineering/ecommerce-sales-aggregations/) | Aggregate Functions (`SUM`, `AVG`, `MAX`, `MIN`), `GROUP BY`, Descending Sorting, `HAVING` Filter | 4 |
+| [Relational Joins & Bench Analysis](sql-data-engineering/relational-joins-and-bench-analysis/) | `INNER JOIN`, `LEFT JOIN` Bench Identification, Client Revenue Rollup, `NOT EXISTS` Department Audit | 4 |
