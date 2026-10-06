@@ -8,39 +8,35 @@ Calculates:
 - Number of Computer Science (CS/CSE) students
 """
 
+import os
 import pandas as pd
 
-def analyze_student_performance(csv_path: str) -> dict:
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_CSV = os.path.join(BASE_DIR, "students.csv")
+
+def analyze_student_performance(csv_path: str = DEFAULT_CSV) -> dict:
     df = pd.read_csv(csv_path)
-    
-    # Standardize column headers
     df.columns = df.columns.str.strip().str.lower()
-    
-    marks = pd.to_numeric(df["mark"], errors="coerce").dropna()
-    dept = df["department"].astype(str).str.strip().str.upper()
 
-    highest = marks.max()
-    lowest = marks.min()
-    average = round(marks.mean(), 2)
+    # Detect mark and department columns
+    mark_col = next((c for c in df.columns if "mark" in c or "score" in c), "mark")
+    dept_col = next((c for c in df.columns if "dept" in c or "branch" in c or "department" in c), "department")
 
-    # Count CS / CSE students
-    cs_students = dept.str.contains(r"\bCS\b|\bCSE\b|COMPUTER SCIENCE", regex=True).sum()
-    
-    # All students enrolled in engineering programs
-    engineering_students = len(df)
+    marks = pd.to_numeric(df[mark_col], errors="coerce").dropna()
+    dept = df[dept_col].astype(str).str.strip().str.upper()
 
     return {
-        "highest_mark": highest,
-        "lowest_mark": lowest,
-        "average_mark": average,
-        "engineering_students": int(engineering_students),
-        "cs_students": int(cs_students)
+        "highest_mark": marks.max(),
+        "lowest_mark": marks.min(),
+        "average_mark": round(marks.mean(), 2),
+        "engineering_students": len(df),
+        "cs_students": int(dept.str.contains(r"\bCS\b|\bCSE\b|COMPUTER SCIENCE", regex=True).sum())
     }
 
 if __name__ == "__main__":
-    results = analyze_student_performance("students.csv")
-    print(f"Highest Mark        : {results['highest_mark']}")
-    print(f"Lowest Mark         : {results['lowest_mark']}")
-    print(f"Average Mark        : {results['average_mark']}")
-    print(f"Engineering Students: {results['engineering_students']}")
-    print(f"CS Students         : {results['cs_students']}")
+    stats = analyze_student_performance()
+    print(f"Highest Mark        : {stats['highest_mark']}")
+    print(f"Lowest Mark         : {stats['lowest_mark']}")
+    print(f"Average Mark        : {stats['average_mark']}")
+    print(f"Engineering Students: {stats['engineering_students']}")
+    print(f"CS Students         : {stats['cs_students']}")

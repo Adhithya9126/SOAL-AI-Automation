@@ -1,45 +1,45 @@
 """
 Task 4 - Daily Challenge: Automated Student Report Generator
-Generates 'student_report.txt' in the exact required format:
-Total Students: XX
-Average Mark: XX
-Topper: XXXXX
-Eng. Students: XX
-CSE Students: XX
-Invalid Records: XX
+Cleans anomalies from 'students.csv' and outputs 'student_report.txt'.
 """
 
+import os
 import pandas as pd
 
-def generate_student_report(input_csv: str, output_txt: str = "student_report.txt") -> str:
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_CSV = os.path.join(BASE_DIR, "students.csv")
+DEFAULT_TXT = os.path.join(BASE_DIR, "student_report.txt")
+
+def generate_student_report(input_csv: str = DEFAULT_CSV, output_txt: str = DEFAULT_TXT) -> str:
     df = pd.read_csv(input_csv)
-    initial_count = len(df)
+    df.columns = df.columns.str.strip().str.lower()
 
-    # Track anomalies
-    duplicates = df.duplicated().sum()
-    marks_raw = pd.to_numeric(df["mark"], errors="coerce")
-    invalid_marks = marks_raw.isna().sum() + ((marks_raw < 0) | (marks_raw > 100)).sum()
-    invalid_records_total = int(duplicates + invalid_marks)
+    mark_col = next((c for c in df.columns if "mark" in c or "score" in c), "mark")
+    name_col = next((c for c in df.columns if "name" in c or "student" in c), "name")
+    dept_col = next((c for c in df.columns if "dept" in c or "branch" in c or "department" in c), "department")
 
-    # Clean dataset
+    duplicates = int(df.duplicated().sum())
+    marks_raw = pd.to_numeric(df[mark_col], errors="coerce")
+    invalid_marks = int(marks_raw.isna().sum() + ((marks_raw < 0) | (marks_raw > 100)).sum())
+    invalid_records_total = duplicates + invalid_marks
+
+    # Cleaning
     clean_df = df.drop_duplicates().copy()
-    clean_df["mark"] = pd.to_numeric(clean_df["mark"], errors="coerce")
-    clean_df = clean_df.dropna(subset=["mark"])
-    clean_df = clean_df[(clean_df["mark"] >= 0) & (clean_df["mark"] <= 100)]
+    clean_df[mark_col] = pd.to_numeric(clean_df[mark_col], errors="coerce")
+    clean_df = clean_df.dropna(subset=[mark_col])
+    clean_df = clean_df[(clean_df[mark_col] >= 0) & (clean_df[mark_col] <= 100)]
 
-    # Compute required metrics
-    total_valid_students = len(clean_df)
-    avg_mark = round(clean_df["mark"].mean(), 2) if total_valid_students > 0 else 0
-    topper_row = clean_df.loc[clean_df["mark"].idxmax()] if total_valid_students > 0 else None
-    topper_name = topper_row["name"] if topper_row is not None else "N/A"
+    total_valid = len(clean_df)
+    avg_mark = round(clean_df[mark_col].mean(), 2) if total_valid > 0 else 0.0
+    topper_row = clean_df.loc[clean_df[mark_col].idxmax()] if total_valid > 0 else None
+    topper_name = topper_row[name_col] if topper_row is not None else "N/A"
 
-    dept = clean_df["department"].astype(str).str.strip().str.upper()
-    cse_count = dept.str.contains(r"\bCSE\b|\bCS\b|COMPUTER SCIENCE", regex=True).sum()
-    eng_count = total_valid_students
+    dept = clean_df[dept_col].astype(str).str.strip().str.upper()
+    cse_count = int(dept.str.contains(r"\bCSE\b|\bCS\b|COMPUTER SCIENCE", regex=True).sum())
+    eng_count = total_valid
 
-    # Format report content
     report_content = (
-        f"Total Students: {total_valid_students}\n\n"
+        f"Total Students: {total_valid}\n\n"
         f"Average Mark: {avg_mark}\n\n"
         f"Topper: {topper_name}\n\n"
         f"Eng. Students: {eng_count}\n\n"
@@ -53,6 +53,6 @@ def generate_student_report(input_csv: str, output_txt: str = "student_report.tx
     return report_content
 
 if __name__ == "__main__":
-    report = generate_student_report("students.csv")
+    report = generate_student_report()
     print("Generated student_report.txt:\n")
     print(report)
