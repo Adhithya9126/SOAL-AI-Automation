@@ -22,3 +22,4 @@ Curriculum implementations and daily engineering tasks completed as part of the 
 | [E-Commerce Sales Aggregations](sql-data-engineering/ecommerce-sales-aggregations/) | Aggregate Functions (`SUM`, `AVG`, `MAX`, `MIN`), `GROUP BY`, Descending Sorting, `HAVING` Filter | 4 |
 | [Relational Joins & Bench Analysis](sql-data-engineering/relational-joins-and-bench-analysis/) | `INNER JOIN`, `LEFT JOIN` Bench Identification, Client Revenue Rollup, `NOT EXISTS` Department Audit | 4 |
 | [Subqueries & Model Registry](sql-data-engineering/subqueries-and-model-registry/) | Scalar Subqueries, `CASE WHEN` Classification, Multi-Row `ANY` Comparison, 2nd Highest without `LIMIT` | 4 |
+| [Window Functions & Bot Analytics](sql-data-engineering/window-functions-and-bot-analytics/) | Window Functions (`AVG OVER`, `RANK`), View Creation, Predictive Failure Trends (`CTE` + `LAG`) | 4 |
