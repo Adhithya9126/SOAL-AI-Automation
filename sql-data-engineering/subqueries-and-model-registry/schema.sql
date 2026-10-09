@@ -1,7 +1,6 @@
--- Schema and Dataset Setup: Model_Registry Table
 CREATE TABLE IF NOT EXISTS Model_Registry (
-    model_id INT PRIMARY KEY,
-    model_name VARCHAR(100) NOT NULL,
+    model_id VARCHAR(10) PRIMARY KEY,
+    model_name VARCHAR(50) NOT NULL,
     department VARCHAR(50) NOT NULL,
     accuracy DECIMAL(5, 2) NOT NULL,
     training_hours DECIMAL(6, 2) NOT NULL,
@@ -9,12 +8,12 @@ CREATE TABLE IF NOT EXISTS Model_Registry (
     cost DECIMAL(10, 2) NOT NULL
 );
 
-INSERT INTO Model_Registry (model_id, model_name, department, accuracy, training_hours, dataset_size, cost) VALUES
-(1, 'Customer Churn Predictor', 'Data', 88.50, 14.50, 50000, 12000.00),
-(2, 'Sentiment Classifier', 'AI', 92.30, 24.00, 120000, 25000.00),
-(3, 'Resume Screener', 'HR', 79.00, 8.00, 20000, 7000.00),
-(4, 'Inventory Forecasting', 'Data', 84.00, 18.50, 75000, 15000.00),
-(5, 'Object Detector', 'AI', 94.80, 48.00, 300000, 50000.00),
-(6, 'Employee Attrition', 'HR', 81.50, 10.00, 25000, 9000.00),
-(7, 'Recommendation Engine', 'AI', 91.00, 32.00, 200000, 35000.00),
-(8, 'Lead Scoring Engine', 'Web', 76.50, 6.50, 15000, 5500.00);
+INSERT INTO Model_Registry VALUES
+('M01', 'BERT-Chat', 'AI', 92.5, 120, 50000, 80000),
+('M02', 'YOLO-Vision', 'AI', 88.0, 200, 80000, 120000),
+('M03', 'XGBoost-Fraud', 'Data', 95.2, 80, 30000, 60000),
+('M04', 'LSTM-Forecast', 'Data', 76.5, 150, 45000, 75000),
+('M05', 'Resume-Parser', 'HR', 82.3, 60, 20000, 40000),
+('M06', 'GPT-Finetune', 'AI', 91.0, 300, 100000, 200000),
+('M07', 'KMeans-Segment', 'Data', 68.0, 40, 15000, 30000),
+('M08', 'Web-Classifier', 'Web', 79.5, 50, 25000, 35000);

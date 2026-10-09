@@ -1,40 +1,30 @@
 """
 Task 4 - Daily Challenge: Messy Student Dataset Cleaning & Report
-Loads 'messy_students.csv', cleans anomalies (duplicates, whitespace, NaNs, 
-invalid mark bounds), and generates a performance report.
+Directly reads and cleans 'messy_students.csv'.
 """
 
 import os
 import pandas as pd
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_CSV = os.path.join(BASE_DIR, "messy_students.csv")
+CSV_PATH = os.path.join(BASE_DIR, "messy_students.csv")
 
-def clean_and_report_students(csv_path: str = DEFAULT_CSV, name_col: str = "name", mark_col: str = "mark") -> pd.DataFrame:
+def clean_and_report_students(csv_path: str = CSV_PATH) -> pd.DataFrame:
     df = pd.read_csv(csv_path)
-
-    # Standardize column headers
     df.columns = df.columns.str.strip().str.lower()
-    name_col = name_col.lower()
-    mark_col = mark_col.lower()
 
     initial_rows = len(df)
-
-    # 1. Deduplication
     df = df.drop_duplicates()
 
-    # 2. Clean name column (strip whitespace, proper title case, remove empty/null names)
-    if name_col in df.columns:
-        df[name_col] = df[name_col].astype(str).str.strip().str.title()
-        df = df[~df[name_col].isin(["Nan", "None", ""])]
+    if "name" in df.columns:
+        df["name"] = df["name"].astype(str).str.strip().str.title()
+        df = df[~df["name"].isin(["Nan", "None", ""])]
 
-    # 3. Clean marks (convert to numeric, drop NaNs, bound between 0 and 100)
-    df[mark_col] = pd.to_numeric(df[mark_col], errors="coerce")
-    df = df.dropna(subset=[mark_col])
-    df = df[(df[mark_col] >= 0) & (df[mark_col] <= 100)]
+    df["mark"] = pd.to_numeric(df["mark"], errors="coerce")
+    df = df.dropna(subset=["mark"])
+    df = df[(df["mark"] >= 0) & (df["mark"] <= 100)]
 
-    # 4. Generate Performance Report
-    marks = df[mark_col]
+    marks = df["mark"]
     print("=" * 45)
     print("         STUDENT PERFORMANCE REPORT")
     print("=" * 45)
@@ -50,4 +40,4 @@ def clean_and_report_students(csv_path: str = DEFAULT_CSV, name_col: str = "name
     return df
 
 if __name__ == "__main__":
-    cleaned_df = clean_and_report_students()
+    clean_and_report_students()

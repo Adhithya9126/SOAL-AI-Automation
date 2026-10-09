@@ -1,0 +1,13 @@
+Student_ID,Department,CGPA,Attendance,Backlogs,Internships,Projects,Aptitude_Score,Technical_Score,Communication_Score,Placed
+S101,CSE,8.4,92,0,1,3,85,82,78,Yes
+S102,ECE,7.2,85,1,0,1,65,70,68,No
+S103,CSE,8.9,96,0,2,4,90,92,85,Yes
+S104,IT,6.8,78,2,0,1,55,60,62,No
+S105,AI,9.1,95,0,2,3,92,95,88,Yes
+S106,ECE,7.6,88,0,1,2,72,74,70,Yes
+S107,Mechanical,6.4,74,1,0,1,50,55,60,No
+S108,CSE,8.1,90,0,1,2,80,78,75,Yes
+S109,IT,7.8,86,0,1,2,75,76,72,Yes
+S110,AI,8.7,93,0,2,3,88,86,84,Yes
+S111,Civil,6.2,70,3,0,0,45,50,58,No
+S112,CSE,7.9,89,0,1,2,78,80,74,Yes
