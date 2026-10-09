@@ -30,3 +30,4 @@ Curriculum implementations and daily engineering tasks completed as part of the 
 | Topic | Concepts Covered | Tasks |
 | :--- | :--- | :---: |
 | [Descriptive Statistics & Dispersion](statistics-and-eda/descriptive-statistics-and-dispersion/) | Central Tendency, Standard Deviation, IQR Outlier Detection, Distribution Variance Analysis | 4 |
+| [Probability & Bayesian Inference](statistics-and-eda/probability-and-bayesian-inference/) | Marginal/Joint Probability, Conditional Probability, Classification Metrics (Precision/FPR), Bayes' Theorem | 4 |
