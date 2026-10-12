@@ -33,3 +33,4 @@ Curriculum implementations and daily engineering tasks completed as part of the 
 | [Probability & Bayesian Inference](statistics-and-eda/probability-and-bayesian-inference/) | Marginal/Joint Probability, Conditional Probability, Classification Metrics (Precision/FPR), Bayes' Theorem | 4 |
 | [NumPy & Pandas Cleaning Pipeline](statistics-and-eda/numpy-pandas-cleaning-pipeline/) | Vectorization, Multi-Condition Filtering, Anomaly Handling, Placement Data Profiling | 4 |
 | [Exploratory Data Analysis & Storytelling](statistics-and-eda/exploratory-data-analysis-storytelling/) | Data Profiling, Bivariate Plotting, Correlation Matrix, IQR Outliers, ML Problem Formulation | 4 |
+| [Placement Analytics & Pre-ML Capstone](statistics-and-eda/student-placement-analytics-pre-ml/) | End-to-End Placement Profiling, Composite Ranking, Driver EDA, Pre-ML Problem Formulation | 4 |
