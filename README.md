@@ -34,3 +34,4 @@ Curriculum implementations and daily engineering tasks completed as part of the 
 | [NumPy & Pandas Cleaning Pipeline](statistics-and-eda/numpy-pandas-cleaning-pipeline/) | Vectorization, Multi-Condition Filtering, Anomaly Handling, Placement Data Profiling | 4 |
 | [Exploratory Data Analysis & Storytelling](statistics-and-eda/exploratory-data-analysis-storytelling/) | Data Profiling, Bivariate Plotting, Correlation Matrix, IQR Outliers, ML Problem Formulation | 4 |
 | [Placement Analytics & Pre-ML Capstone](statistics-and-eda/student-placement-analytics-pre-ml/) | End-to-End Placement Profiling, Composite Ranking, Driver EDA, Pre-ML Problem Formulation | 4 |
+| [Pre-ML Comprehensive Assessment](statistics-and-eda/pre-ml-data-assessment/) | Statistical Distribution Profiling, Pandas Cleaning Pipeline, Correlation Analysis, Autonomous ML Diagnosis | 4 |
